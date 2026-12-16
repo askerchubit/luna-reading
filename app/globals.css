@@ -1,0 +1,244 @@
+:root {
+  --bg: #0a0a14;
+  --bg-soft: #12121f;
+  --surface: rgba(30, 30, 48, 0.55);
+  --border: rgba(180, 180, 220, 0.14);
+  --text: #eceaf5;
+  --muted: #9a97b3;
+  --accent: #8a7bff;
+  --accent-2: #d4b06a;
+  --danger: #c25b5b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { max-width: 100vw; overflow-x: hidden; }
+
+body {
+  background: radial-gradient(ellipse at top, #1a1a30 0%, #0a0a14 55%, #06060c 100%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.stars {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 80% 20%, #cbb9ff, transparent),
+    radial-gradient(1px 1px at 30% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 60%, #d4b06a, transparent),
+    radial-gradient(1px 1px at 45% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 45%, #fff, transparent);
+  background-size: 100% 100%;
+  opacity: 0.55;
+  animation: twinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.7; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(135deg, #6c5ce7, #8a7bff);
+  color: #fff; border: none; border-radius: 12px;
+  padding: 15px 26px; font-size: 15px; font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+  box-shadow: 0 6px 24px rgba(108, 92, 231, 0.35);
+  font-family: inherit;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(108, 92, 231, 0.5); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent; border: 1px solid var(--border);
+  box-shadow: none; color: var(--muted);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--accent); box-shadow: none; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+
+input[type='text'], input[type='date'], textarea, select {
+  width: 100%; background: rgba(10, 10, 20, 0.6);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; color: var(--text);
+  font-family: inherit; font-size: 15px; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px rgba(138, 123, 255, 0.15);
+}
+label {
+  display: block; font-size: 13px; color: var(--muted);
+  margin-bottom: 8px; letter-spacing: 0.4px;
+}
+
+.disclaimer {
+  font-size: 12px; color: #6d6a85; line-height: 1.5;
+  text-align: center; margin-top: 28px; padding: 0 8px;
+}
+
+.fade-in { animation: fadeIn 0.6s ease both; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Индикатор длины ответа */
+.wordcount {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted);
+  background: rgba(138, 123, 255, 0.12);
+  padding: 4px 10px; border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.result-text {
+  font-size: 15.5px; line-height: 1.75; white-space: pre-wrap;
+}
+
+.result-actions {
+  margin-top: 22px; padding-top: 22px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .container { padding: 24px 16px 64px; }
+  .card { padding: 20px 16px; }
+  .btn { padding: 13px 20px; font-size: 14px; }
+}
+/* === МОБИЛЬНАЯ АДАПТАЦИЯ === */
+
+/* Базовые правила для всех экранов */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Для экранов меньше 768px (планшеты и телефоны) */
+@media (max-width: 768px) {
+  /* Уменьшаем отступы контейнера */
+  .container {
+    padding: 16px !important;
+  }
+
+  /* Уменьшаем заголовки */
+  h1 {
+    font-size: 26px !important;
+  }
+  h2 {
+    font-size: 22px !important;
+  }
+  h3 {
+    font-size: 18px !important;
+  }
+
+  /* Карточки на всю ширину */
+  .card {
+    padding: 20px !important;
+  }
+
+  /* Кнопки удобные для пальца */
+  .btn, button {
+    min-height: 44px !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    width: 100% !important;
+  }
+
+  /* Сетка услуг — одна колонка */
+  .services-grid,
+  [style*="gridTemplateColumns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Уменьшаем размер иконок */
+  .card > div:first-child {
+    font-size: 32px !important;
+  }
+
+  /* Текст в карточках */
+  .result-text, p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Поля ввода на всю ширину */
+  input, textarea, select {
+    font-size: 16px !important; /* 16px предотвращает автозум на iOS */
+    width: 100% !important;
+  }
+
+  /* Навигация: уменьшаем логотип */
+  header {
+    padding: 12px 16px !important;
+  }
+}
+
+/* Для очень маленьких экранов (телефоны < 480px) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px !important;
+  }
+  
+  .card {
+    padding: 16px !important;
+  }
+
+  /* SVG-диаграмма натальной карты — уменьшаем */
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* Предотвращаем горизонтальный скролл */
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Скроллбар для длинных текстов */
+.result-text {
+  overflow-x: auto;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}/* Анимация появления тоста достижений */
+@keyframes slideInRight {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
