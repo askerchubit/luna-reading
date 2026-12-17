@@ -428,61 +428,134 @@ export default function NatalPage() {
                 {' '}• Асцендент в {result.ascendant.name} {result.ascendant.glyph}
               </p>
 
-              {/* SVG-КАРТА */}
-              <div className="card" style={{ padding: '32px', display: 'flex', justifyContent: 'center', marginBottom: 32, background: 'radial-gradient(circle, rgba(20,20,35,1) 0%, rgba(10,10,20,1) 100%)' }}>
-                <svg width="320" height="320" viewBox="0 0 320 320">
-                  <circle cx="160" cy="160" r="150" fill="none" stroke="rgba(212,175,55,0.2)" strokeWidth="1" />
-                  <circle cx="160" cy="160" r="120" fill="none" stroke="rgba(212,175,55,0.3)" strokeWidth="1" />
-                  <circle cx="160" cy="160" r="90" fill="none" stroke="rgba(139,92,246,0.3)" strokeWidth="1" />
-                  {Array.from({ length: 12 }).map((_, i) => {
-                    const angle = (i * 30 - 90) * Math.PI / 180;
-                    return (
-                      <line
-                        key={i}
-                        x1={160 + 120 * Math.cos(angle)}
-                        y1={160 + 120 * Math.sin(angle)}
-                        x2={160 + 150 * Math.cos(angle)}
-                        y2={160 + 150 * Math.sin(angle)}
-                        stroke="rgba(212,175,55,0.4)"
-                        strokeWidth="1"
-                      />
-                    );
-                  })}
-                  {SIGNS.map((sign, i) => {
-                    const angle = (i * 30 - 75) * Math.PI / 180;
-                    return (
-                      <text
-                        key={i}
-                        x={160 + 135 * Math.cos(angle)}
-                        y={160 + 135 * Math.sin(angle)}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
-                        fill="var(--accent-2)"
-                        fontSize="14"
-                      >
-                        {sign.glyph}
-                      </text>
-                    );
-                  })}
-                  {Object.entries(result.planets).map(([key, data], i) => {
-                    const angle = (data.longitude - 90) * Math.PI / 180;
-                    const r = 60 + (i % 3) * 15;
-                    const x = 160 + r * Math.cos(angle);
-                    const y = 160 + r * Math.sin(angle);
-                    const planet = PLANETS.find(p => p.id === key);
-                    return (
-                      <g key={key}>
-                        <circle cx={x} cy={y} r="10" fill="rgba(10,10,20,0.8)" stroke="var(--accent-2)" strokeWidth="1" />
-                        <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" fill="#fff" fontSize="10">
-                          {planet.glyph}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
+                            {/* SVG-КАРТА */}
+              <div className="card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 32, background: 'radial-gradient(circle, rgba(20,20,35,1) 0%, rgba(10,10,20,1) 100%)' }}>
+                {(() => {
+                  const cx = 180, cy = 180;
+                  const rad = (a) => (a - 90) * Math.PI / 180;
+                  const pt = (r, a) => [cx + r * Math.cos(rad(a)), cy + r * Math.sin(rad(a))];
+                  const sector = (r1, r2, a1, a2) => {
+                    const [x1, y1] = pt(r2, a1), [x2, y2] = pt(r2, a2);
+                    const [x3, y3] = pt(r1, a2), [x4, y4] = pt(r1, a1);
+                    return `M${x1},${y1} A${r2},${r2} 0 0 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 0 0 ${x4},${y4} Z`;
+                  };
+                  const ELEMENT_COLORS = {
+                    'Огонь': 'rgba(248,113,113,0.16)',
+                    'Земля': 'rgba(74,222,128,0.16)',
+                    'Воздух': 'rgba(96,165,250,0.16)',
+                    'Вода': 'rgba(192,132,252,0.16)',
+                  };
+                  // Разносим планеты по "ярусам", чтобы не слипались
+                  const sorted = Object.entries(result.planets)
+                    .map(([key, d]) => ({ key, lon: d.longitude }))
+                    .sort((a, b) => a.lon - b.lon);
+                  let tier = 0, prev = -999;
+                  const pos = {};
+                  sorted.forEach((p) => {
+                    tier = (p.lon - prev < 16) ? Math.min(tier + 1, 3) : 0;
+                    prev = p.lon;
+                    pos[p.key] = pt(100 - tier * 13, p.lon);
+                  });
+                  const ascLon = SIGNS.findIndex(s => s.name === result.ascendant.name) * 30;
+                  const aspectColors = {};
+                  result.aspects.forEach(a => { aspectColors[a.name] = a.color; });
 
-              {/* ТРИ КИТА */}
+                  return (
+                    <>
+                      <svg viewBox="0 0 360 360" style={{ width: '100%', maxWidth: 420, display: 'block' }}>
+                        <defs>
+                          <radialGradient id="chartBg" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor="rgba(30,27,58,0.9)" />
+                            <stop offset="100%" stopColor="rgba(8,8,18,0.95)" />
+                          </radialGradient>
+                          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+                            <feGaussianBlur stdDeviation="2.2" result="b" />
+                            <feMerge>
+                              <feMergeNode in="b" />
+                              <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                          </filter>
+                        </defs>
+
+                        {/* фон + внешнее кольцо */}
+                        <circle cx={cx} cy={cy} r="172" fill="url(#chartBg)" stroke="rgba(212,175,55,0.4)" strokeWidth="1.5" />
+
+                        {/* сектора стихий */}
+                        {SIGNS.map((s, i) => (
+                          <path key={i} d={sector(142, 168, i * 30, (i + 1) * 30)}
+                            fill={ELEMENT_COLORS[s.element]} stroke="rgba(212,175,55,0.25)" strokeWidth="0.7" />
+                        ))}
+
+                        {/* тики градусов */}
+                        {Array.from({ length: 36 }).map((_, i) => {
+                          const [x1, y1] = pt(168, i * 10);
+                          const [x2, y2] = pt(i % 3 === 0 ? 159 : 164, i * 10);
+                          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+                            stroke="rgba(212,175,55,0.45)" strokeWidth={i % 3 === 0 ? 1.2 : 0.6} />;
+                        })}
+
+                        {/* глифы знаков */}
+                        {SIGNS.map((s, i) => {
+                          const [x, y] = pt(155, i * 30 + 15);
+                          return <text key={i} x={x} y={y} textAnchor="middle" dominantBaseline="middle"
+                            fill="#e9d5ff" fontSize="15">{s.glyph}</text>;
+                        })}
+
+                        {/* дома (1-й = Асцендент, золотая линия) */}
+                        {Array.from({ length: 12 }).map((_, k) => {
+                          const a = ascLon + k * 30;
+                          const [x1, y1] = pt(26, a), [x2, y2] = pt(142, a);
+                          return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2}
+                            stroke={k === 0 ? 'rgba(212,175,55,0.85)' : 'rgba(255,255,255,0.13)'}
+                            strokeWidth={k === 0 ? 1.6 : 0.8}
+                            strokeDasharray={k === 0 ? '' : '3 4'} />;
+                        })}
+                        <circle cx={cx} cy={cy} r="142" fill="none" stroke="rgba(212,175,55,0.3)" strokeWidth="1" />
+
+                        {/* линии аспектов */}
+                        {result.aspects.map((a, i) => {
+                          const p1 = pos[a.p1], p2 = pos[a.p2];
+                          if (!p1 || !p2) return null;
+                          return <line key={i} x1={p1[0]} y1={p1[1]} x2={p2[0]} y2={p2[1]}
+                            stroke={a.color} strokeWidth="1.3" opacity="0.55" />;
+                        })}
+
+                        {/* планеты */}
+                        {PLANETS.map((p) => {
+                          const xy = pos[p.id];
+                          if (!xy) return null;
+                          return (
+                            <g key={p.id} filter="url(#glow)">
+                              <circle cx={xy[0]} cy={xy[1]} r="11"
+                                fill="rgba(12,12,24,0.92)" stroke="var(--accent-2)" strokeWidth="1.2" />
+                              <text x={xy[0]} y={xy[1]} textAnchor="middle" dominantBaseline="middle"
+                                fill="#fff" fontSize="11">{p.glyph}</text>
+                            </g>
+                          );
+                        })}
+
+                        {/* центр */}
+                        <circle cx={cx} cy={cy} r="16" fill="rgba(212,175,55,0.08)"
+                          stroke="rgba(212,175,55,0.5)" strokeWidth="1" />
+                        <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
+                          fill="var(--accent-2)" fontSize="14">✦</text>
+                      </svg>
+
+                      {/* легенда аспектов */}
+                      {result.aspects.length > 0 && (
+                        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginTop: 16 }}>
+                          {Object.entries(aspectColors).map(([name, color]) => (
+                            <span key={name} style={{ fontSize: 12, color: 'var(--muted)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                              <span style={{ width: 18, height: 2, background: color, display: 'inline-block', borderRadius: 2 }} />
+                              {name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
+              </div>              {/* ТРИ КИТА */}
               <h3 style={{ fontSize: 22, marginBottom: 16, color: 'var(--accent-2)', textAlign: 'center' }}>
                 ✦ Три кита твоей личности ✦
               </h3>
