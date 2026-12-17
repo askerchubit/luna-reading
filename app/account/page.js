@@ -3,7 +3,7 @@
 'use client';
 
 import Link from 'next/link';
-import { getCredits, addCredits, getHistory, clearHistory, getAchievements, checkAchievements, getReviews, getUserName } from '@/lib/storage';
+import { getCredits, addCredits, getHistory, clearHistory, getAchievements, checkAchievements, getReviews, getUserName , getStarWord } from '@/lib/storage';
 import { ACHIEVEMENTS } from '@/lib/achievements';
 import { useState, useEffect } from 'react';
 
@@ -29,7 +29,7 @@ export default function AccountPage() {
     setCredits(newBalance);
     setUnlocked(getAchievements());
     setShowBuyModal(false);
-    alert(`✅ Успешно! Начислено ${amount} кредитов. Ваш баланс: ${newBalance} кредитов.`);
+    alert(`✅ Успешно! Начислено ${amount}. Ваш баланс: ${newBalance}.`);
   }
 
   function handleClearHistory() {
@@ -57,7 +57,7 @@ export default function AccountPage() {
             Личный кабинет
           </h1>
           <p style={{ color: 'var(--muted)', textAlign: 'center', marginBottom: 32, fontSize: 15 }}>
-            Управляй кредитами, просматривай историю и коллекционируй достижения
+            Управляй звёздами, просматривай историю и коллекционируй достижения
           </p>
 
           {/* Баланс */}
@@ -75,10 +75,10 @@ export default function AccountPage() {
               Ваш баланс
             </div>
             <div style={{ fontSize: 48, color: 'var(--accent-2)', fontWeight: 'bold', marginBottom: 16 }}>
-              💎 {credits}
+              ⭐ {credits}
             </div>
             <button className="btn" onClick={() => setShowBuyModal(true)} style={{ fontSize: 16, padding: '12px 32px' }}>
-              Купить кредиты
+              Купить звёзды
             </button>
           </div>
 
@@ -221,7 +221,7 @@ export default function AccountPage() {
           </div>
 
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
-            Кредиты и подписка — демонстрационный режим. Реальные платежи не проводятся.
+            Звёзды и подписка — демонстрационный режим. Реальные платежи не проводятся.
           </p>
         </div>
 
@@ -237,16 +237,16 @@ export default function AccountPage() {
             onClick={() => setShowBuyModal(false)}
           >
             <div className="card" style={{ maxWidth: 500, width: '100%', padding: '32px' }} onClick={(e) => e.stopPropagation()}>
-              <h2 style={{ fontSize: 24, marginBottom: 20, textAlign: 'center' }}>Выберите пакет кредитов</h2>
+              <h2 style={{ fontSize: 24, marginBottom: 20, textAlign: 'center' }}>Выберите пакет звёзд</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <button className="btn btn-outline" onClick={() => handleBuy(10)} style={{ padding: '16px', fontSize: 16 }}>
-                  💎 10 кредитов — Бесплатно (тестовый режим)
+                  ⭐ 10 ⭐ — Бесплатно (тестовый режим)
                 </button>
                 <button className="btn btn-outline" onClick={() => handleBuy(50)} style={{ padding: '16px', fontSize: 16 }}>
-                  💎 50 кредитов — 299 ₽ (скоро)
+                  ⭐ 50 звёзд — 299 ₽ (скоро)
                 </button>
                 <button className="btn btn-outline" onClick={() => handleBuy(200)} style={{ padding: '16px', fontSize: 16 }}>
-                  💎 200 кредитов — 999 ₽ (скоро)
+                  ⭐ 200 ⭐ — 999 ₽ (скоро)
                 </button>
               </div>
               <button className="btn btn-ghost" onClick={() => setShowBuyModal(false)} style={{ width: '100%', marginTop: 20 }}>

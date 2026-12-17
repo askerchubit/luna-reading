@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits, getUserName, setUserName } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits, getUserName, setUserName , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -242,7 +242,7 @@ export default function NatalPage() {
   async function getAIReading() {
     if (!result) return;
     if (!spendCredits(1)) {
-      setAIError('Недостаточно кредитов. Пополни баланс в личном кабинете.');
+      setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.');
       return;
     }
     setAILoading(true);
@@ -250,12 +250,12 @@ export default function NatalPage() {
     try {
       const planetList = PLANETS.map(p => {
         const data = result.planets[p.id];
-        return `- ${p.name}: ${data.sign.name} ${data.degree}°`;
+        return `- ${p.name}: ${data.sign.name}{data.degree}°`;
       }).join('\n');
       const aspectList = result.aspects.map(a => {
         const p1 = PLANETS.find(p => p.id === a.p1);
         const p2 = PLANETS.find(p => p.id === a.p2);
-        return `- ${p1.name} ${a.glyph} ${p2.name} (${a.name})`;
+        return `- ${p1.name}{a.glyph} ${p2.name} (${a.name})`;
       }).join('\n') || 'Нет значимых аспектов';
       const res = await fetch('/api/reading', {
         method: 'POST',
@@ -682,10 +682,10 @@ export default function NatalPage() {
                     Нейросеть-астролог составит персональный разбор твоей карты с подробным анализом: как все планеты работают вместе, где твоя сила, где вызов, какой твой путь.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
-                    Получить персональный разбор ✦ (💎 1 кредит)
+                    Получить персональный разбор ✦ (⭐ ⭐ 1)
                   </button>
                   <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>
-                    У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.
+                    У тебя {getCredits()} {getStarWord(getCredits())}. Генерация займёт 30-40 секунд.
                   </div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
                 </div>

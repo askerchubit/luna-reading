@@ -4,7 +4,7 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
-import { addToHistory, spendCredits, getCredits, getUserName, setUserName } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits, getUserName, setUserName , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 import ShareButtons from '@/components/ShareButtons';
@@ -123,7 +123,7 @@ export default function MatrixPage() {
   async function getAIReading() {
     if (!result) return;
     if (!spendCredits(1)) {     
-      setAIError('Недостаточно кредитов. Пополни баланс в личном кабинете.');
+      setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.');
       return;
     }
     setAILoading(true);
@@ -182,7 +182,7 @@ export default function MatrixPage() {
   async function handleDownload() {
     if (!result || !shareRef.current) return;
     setIsDownloading(true);
-    const title = `${result.day.num} ${result.day.name} · ${result.destiny.num} ${result.destiny.name}`;
+    const title = `${result.day.num}{result.day.name} · ${result.destiny.num}{result.destiny.name}`;
     const ok = await downloadAsPng(shareRef.current, getShareFilename('Матрица-судьбы', title));
     setIsDownloading(false);
     if (ok) {
@@ -290,8 +290,8 @@ export default function MatrixPage() {
                   <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>
                     Нейросеть составит персональный синтез твоей Матрицы с подробным анализом: как все 4 аркана влияют на твою личность, отношения, карьеру и предназначение.
                   </p>
-                  <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить синтез Матрицы ✦ (💎 1 кредит)</button>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.</div>
+                  <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить синтез Матрицы ✦ (⭐ ⭐ 1)</button>
+                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} {getStarWord(getCredits())}. Генерация займёт 30-40 секунд.</div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
                 </div>
               )}
@@ -324,9 +324,7 @@ export default function MatrixPage() {
                 <button className="btn btn-ghost" onClick={reset}>Рассчитать для другого человека</button>
               </div>
             </div>
-          )}
-
-<ShareButtons title="Мой расклад Матрицы судьбы в LUNA" text="Посмотри мой расклад Матрицы судьбы — узнала свои кармические задачи и предназначение!" />         
+          )}         
  <ShareButtons title="Моя Матрица судьбы в LUNA" text="Рассчитала 22 аркана по дате рождения — узнала свои кармические задачи и предназначение!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Сервис создан в развлекательных целях. Матрица судьбы — это инструмент самопознания, а не предсказание будущего.

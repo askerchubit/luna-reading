@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -62,7 +62,7 @@ export default function LunarPage() {
   async function getAIReading() {
     if (!moon) return;
     if (!userName.trim()) { setAIError('Пожалуйста, введи своё имя.'); return; }
-    if (!spendCredits(1)) { setAIError('Недостаточно кредитов.'); return; }
+    if (!spendCredits(1)) { setAIError('Недостаточно звёзд.'); return; }
     setAILoading(true); setAIError('');
     try {
       const res = await fetch('/api/reading', {
@@ -161,8 +161,8 @@ export default function LunarPage() {
               <div style={{ maxWidth: 400, margin: '0 auto 20px' }}>
                 <input type="text" placeholder="Введи своё имя" value={userName} onChange={(e) => setUserName(e.target.value)} style={{ width: '100%', padding: '12px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'rgba(0,0,0,0.3)', color: 'var(--text)' }} />
               </div>
-              <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить совет ✦ (💎 1 кредит)</button>
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов</div>
+              <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить совет ✦ (⭐ ⭐ 1)</button>
+              <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} {getStarWord(getCredits())}</div>
               {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
             </div>
           )}

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useRef } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -152,7 +152,7 @@ export default function TestsPage() {
   async function getAIReading() {
     if (!result) return;
     if (!spendCredits(1)) {
-      setAIError('Недостаточно кредитов. Пополни баланс в личном кабинете.');
+      setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.');
       return;
     }
     setAILoading(true);
@@ -335,10 +335,10 @@ export default function TestsPage() {
                     Нейросеть составит персональный разбор с подробным анализом: как эта энергия влияет на твой характер, любовь, карьеру и жизненный путь.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
-                    Получить ИИ-разбор ✦ (💎 1 кредит)
+                    Получить ИИ-разбор ✦ (⭐ ⭐ 1)
                   </button>
                   <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>
-                    У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.
+                    У тебя {getCredits()} {getStarWord(getCredits())}. Генерация займёт 30-40 секунд.
                   </div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
                 </div>

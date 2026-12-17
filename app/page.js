@@ -3,7 +3,7 @@
 'use client';
 
 import Link from 'next/link';
-import { getCredits, getUserName } from '@/lib/storage';
+import { getCredits, getUserName , getStarWord } from '@/lib/storage';
 import { useState, useEffect } from 'react';
 import ReviewsList from '@/components/ReviewsList';
 
@@ -55,9 +55,9 @@ export default function Home() {
             Выбери, что тебя интересует прямо сейчас. Доверься интуиции.
           </p>
 
-          {/* Баланс кредитов */}
+          {/* Баланс звёзд */}
           <div style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 24, background: 'rgba(212, 175, 55, 0.1)', border: '1px solid rgba(212, 175, 55, 0.3)', color: 'var(--accent-2)', fontSize: 16, marginBottom: 32 }}>
-            💎 Ваш баланс: <strong>{credits} кредитов</strong>
+            ⭐ Ваш баланс: <strong>{credits} </strong>
           </div>
 
           {/* Сетка услуг */}
@@ -72,7 +72,7 @@ export default function Home() {
                   <div style={{ fontSize: 20, marginBottom: 10, color: 'var(--text)', fontFamily: 'Georgia, serif' }}>{s.title}</div>
                   <div style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 12 }}>{s.desc}</div>
                   <div style={{ fontSize: 12, color: s.cost === 0 ? '#4ade80' : 'var(--accent-2)', fontWeight: 'bold' }}>
-                    {s.cost === 0 ? '✓ Бесплатно' : `💎 ${s.cost} кредит`}
+                    {s.cost === 0 ? '✓ Бесплатно' : `⭐ ${s.cost}`}
                   </div>
                 </div>
               </Link>

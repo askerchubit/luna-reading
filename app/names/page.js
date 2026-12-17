@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useRef } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -152,7 +152,7 @@ export default function NamesPage() {
 
   async function getAIReading() {
     if (!result) return;
-    if (!spendCredits(1)) { setAIError('Недостаточно кредитов. Пополни баланс в личном кабинете.'); return; }
+    if (!spendCredits(1)) { setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.'); return; }
     setAILoading(true); setAIError('');
     try {
       const res = await fetch('/api/reading', {
@@ -303,8 +303,8 @@ export default function NamesPage() {
                   <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
                   <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хотите глубокий анализ вашей пары?</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>Нейросеть составит персональный разбор вашей совместимости с подробным анализом: психология, быт, финансы, дети, вызовы и прогноз на будущее.</p>
-                  <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить ИИ-разбор пары ✦ (💎 1 кредит)</button>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.</div>
+                  <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить ИИ-разбор пары ✦ (⭐ ⭐ 1)</button>
+                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} {getStarWord(getCredits())}. Генерация займёт 30-40 секунд.</div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
                 </div>
               )}

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -175,7 +175,7 @@ export default function AffirmationPage() {
 
   async function getAIReading() {
     if (!result) return;
-    if (!spendCredits(1)) { setAIError('Недостаточно кредитов.'); return; }
+    if (!spendCredits(1)) { setAIError('Недостаточно звёзд.'); return; }
     setAILoading(true); setAIError('');
     try {
       const res = await fetch('/api/reading', {
@@ -304,9 +304,9 @@ export default function AffirmationPage() {
                     Нейросеть объяснит, почему Вселенная выбрала для тебя именно эти слова сегодня, и как их применить в жизни.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
-                    Получить объяснение ✦ (💎 1 кредит)
+                    Получить объяснение ✦ (⭐ ⭐ 1)
                   </button>
-                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов</div>
+                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} {getStarWord(getCredits())}</div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
                 </div>
               )}

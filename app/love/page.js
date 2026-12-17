@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useRef } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -215,7 +215,7 @@ export default function LovePage() {
   async function getAIReading() {
     if (!result) return;
     if (!spendCredits(1)) {
-      setAIError('Недостаточно кредитов. Пополни баланс в личном кабинете.');
+      setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.');
       return;
     }
     setAILoading(true);
@@ -274,7 +274,7 @@ export default function LovePage() {
   async function handleDownload() {
     if (!result || !shareRef.current) return;
     setIsDownloading(true);
-    const title = `${result.loveMonth} ${result.loveYear}`;
+    const title = `${result.loveMonth}{result.loveYear}`;
     const ok = await downloadAsPng(shareRef.current, getShareFilename('Встреча-любви', title));
     setIsDownloading(false);
     if (ok) {
@@ -294,7 +294,7 @@ export default function LovePage() {
     setAIError('');
   }
 
-  const shortDesc = result ? `Ты встретишь любовь в ${result.loveMonth} ${result.loveYear} года. ${result.reading.slice(0, 100)}…` : '';
+  const shortDesc = result ? `Ты встретишь любовь в ${result.loveMonth}{result.loveYear} года. ${result.reading.slice(0, 100)}…` : '';
 
   return (
     <>
@@ -435,10 +435,10 @@ export default function LovePage() {
                     Нейросеть составит персональный разбор с подробным анализом: как подготовиться к встрече, какие знаки судьбы ждать, что делать и чего избегать.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
-                    Получить ИИ-разбор ✦ (💎 1 кредит)
+                    Получить ИИ-разбор ✦ (⭐ ⭐ 1)
                   </button>
                   <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>
-                    У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.
+                    У тебя {getCredits()} {getStarWord(getCredits())}. Генерация займёт 30-40 секунд.
                   </div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
                 </div>
@@ -494,7 +494,7 @@ export default function LovePage() {
             <ShareCard
               ref={shareRef}
               type="Когда я встречу любовь"
-              title={`${result.loveMonth} ${result.loveYear}`}
+              title={`${result.loveMonth}{result.loveYear}`}
               description={shortDesc}
               icon="💘"
               accentColor="#ec4899"

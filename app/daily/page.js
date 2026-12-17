@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
 import ShareButtons from '@/components/ShareButtons';
 
-import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
+import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 
@@ -88,7 +88,7 @@ export default function DailyPage() {
   async function getAIReading() {
     if (!card) return;
     if (!userName.trim()) { setAIError('Пожалуйста, введи своё имя для персонализации.'); return; }
-    if (!spendCredits(1)) { setAIError('Недостаточно кредитов. Пополни баланс в личном кабинете.'); return; }
+    if (!spendCredits(1)) { setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.'); return; }
     setAILoading(true);
     setAIError('');
     try {
@@ -159,7 +159,7 @@ export default function DailyPage() {
     );
   }
 
-  const shortDesc = `${card.meaning} ${card.reversed ? '(перевёрнутая)' : ''}`;
+  const shortDesc = `${card.meaning}{card.reversed ? '(перевёрнутая)' : ''}`;
 
   return (
     <>
@@ -220,8 +220,8 @@ export default function DailyPage() {
               <div style={{ marginBottom: 20, maxWidth: 400, margin: '0 auto 20px' }}>
                 <input type="text" placeholder="Введи своё имя" value={userName} onChange={(e) => setUserName(e.target.value)} maxLength={40} style={{ width: '100%', padding: '12px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'rgba(0,0,0,0.3)', color: 'var(--text)', fontSize: 15, boxSizing: 'border-box' }} />
               </div>
-              <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Персонализировать карту дня ✦ (💎 1 кредит)</button>
-              <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.</div>
+              <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Персонализировать карту дня ✦ (⭐ ⭐ 1)</button>
+              <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} {getStarWord(getCredits())}. Генерация займёт 30-40 секунд.</div>
               {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}
             </div>
           )}

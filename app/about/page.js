@@ -38,7 +38,7 @@ export default function AboutPage() {
             <ul style={{ fontSize: 16, lineHeight: 1.8, color: 'var(--text)', paddingLeft: 20, margin: 0 }}>
               <li style={{ marginBottom: 12 }}><strong>12 услуг</strong> — от классического Таро до вирусных тестов</li>
               <li style={{ marginBottom: 12 }}><strong>Бесплатные разборы</strong> — мгновенный расчёт в браузере без ИИ</li>
-              <li style={{ marginBottom: 12 }}><strong>ИИ-разборы с подробным анализом</strong> — глубокий персональный анализ за 1 кредит</li>
+              <li style={{ marginBottom: 12 }}><strong>ИИ-разборы с подробным анализом</strong> — глубокий персональный анализ за ⭐ 1</li>
               <li style={{ marginBottom: 12 }}><strong>Shareable-карточки</strong> — красивые картинки для соцсетей</li>
               <li style={{ marginBottom: 12 }}><strong>Приватность</strong> — все данные хранятся только в твоём браузере</li>
             </ul>
