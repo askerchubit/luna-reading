@@ -1,5 +1,5 @@
 // components/Nav.js
-// Навигационная шапка сайта с балансом кредитов и именем пользователя
+// Навигационная шапка сайта с балансом звёзд и именем пользователя
 'use client';
 
 import Link from 'next/link';
@@ -34,61 +34,67 @@ export default function Nav() {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: '16px 24px',
+        padding: '12px 20px',
         borderBottom: '1px solid var(--border, rgba(255,255,255,0.1))',
-        background: 'rgba(10, 10, 20, 0.8)',
-        backdropFilter: 'blur(10px)',
+        background: 'rgba(10, 10, 20, 0.85)',
+        backdropFilter: 'blur(12px)',
         position: 'sticky',
         top: 0,
         zIndex: 100,
       }}
     >
-      {/* Логотип */}
+      {/* Логотип — белый пробел не ломается */}
       <Link
         href="/"
+        className="nav-logo"
         style={{
           textDecoration: 'none',
           fontSize: 20,
-          letterSpacing: '4px',
+          letterSpacing: '3px',
           color: 'var(--accent-2, #d4af37)',
           textTransform: 'uppercase',
           fontWeight: 'bold',
+          whiteSpace: 'nowrap',
         }}
       >
         ✦ LUNA ✦
       </Link>
 
-      {/* Правая часть: имя + кредиты */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      {/* Правая часть: имя + баланс */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         {userName && (
-          <div style={{ fontSize: 14, color: 'var(--muted)' }}>
+          <div className="nav-username" style={{ fontSize: 13, color: 'var(--muted)' }}>
             Привет, <strong style={{ color: 'var(--accent-2)' }}>{userName}</strong>
           </div>
         )}
         <Link
           href="/account"
+          className="nav-balance"
           style={{
             textDecoration: 'none',
             display: 'flex',
             alignItems: 'center',
-            gap: 8,
-            padding: '8px 16px',
+            gap: 6,
+            padding: '6px 14px',
             borderRadius: 20,
-            background: 'rgba(212, 175, 55, 0.1)',
-            border: '1px solid rgba(212, 175, 55, 0.3)',
+            background: 'rgba(212, 175, 55, 0.08)',
+            border: '1px solid rgba(212, 175, 55, 0.25)',
             color: 'var(--accent-2, #d4af37)',
             fontSize: 14,
+            fontWeight: 600,
             transition: 'all 0.2s',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'rgba(212, 175, 55, 0.2)';
+            e.currentTarget.style.background = 'rgba(212, 175, 55, 0.18)';
+            e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.5)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'rgba(212, 175, 55, 0.1)';
+            e.currentTarget.style.background = 'rgba(212, 175, 55, 0.08)';
+            e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.25)';
           }}
         >
-          <span>💎</span>
-          <span>{credits} кредитов</span>
+          <span>⭐</span>
+          <span>{credits}</span>
         </Link>
       </div>
     </header>
