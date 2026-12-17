@@ -4,6 +4,8 @@
 
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
+import ShareButtons from '@/components/ShareButtons';
+
 import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
@@ -253,6 +255,7 @@ export default function DailyPage() {
             <button className="btn btn-ghost" onClick={() => window.location.reload()}>Обновить страницу</button>
           </div>
 
+          <ShareButtons title="Моя Карта дня в LUNA" text="Ежедневный расклад на сегодня — один и тот же для всех в течение дня!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Карта дня — это инструмент для размышления, а не предсказание будущего. Используй её как повод для саморефлексии.
           </p>

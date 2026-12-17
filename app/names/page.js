@@ -4,6 +4,8 @@
 
 import Link from 'next/link';
 import { useState, useRef } from 'react';
+import ShareButtons from '@/components/ShareButtons';
+
 import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
@@ -337,6 +339,7 @@ export default function NamesPage() {
             </div>
           )}
 
+          <ShareButtons title="Наша совместимость по именам в LUNA" text="Нумерологический анализ совместимости по именам и датам рождения!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>Сервис создан в развлекательных целях. Нумерология — инструмент самопознания, а не приговор для отношений.</p>
         </div>
 

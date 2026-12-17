@@ -7,6 +7,7 @@ import { useState, useRef, useEffect } from 'react';
 import { addToHistory, spendCredits, getCredits, getUserName, setUserName } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
+import ShareButtons from '@/components/ShareButtons';
 
 // === ПОДРОБНЫЕ ТРАКТОВКИ 22 АРКАНОВ ===
 const ARCANA_DEEP = {
@@ -325,6 +326,8 @@ export default function MatrixPage() {
             </div>
           )}
 
+<ShareButtons title="Мой расклад Матрицы судьбы в LUNA" text="Посмотри мой расклад Матрицы судьбы — узнала свои кармические задачи и предназначение!" />         
+ <ShareButtons title="Моя Матрица судьбы в LUNA" text="Рассчитала 22 аркана по дате рождения — узнала свои кармические задачи и предназначение!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Сервис создан в развлекательных целях. Матрица судьбы — это инструмент самопознания, а не предсказание будущего.
           </p>

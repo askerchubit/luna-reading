@@ -4,6 +4,8 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
+import ShareButtons from '@/components/ShareButtons';
+
 import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
@@ -339,6 +341,7 @@ export default function AffirmationPage() {
             </div>
           )}
 
+          <ShareButtons title="Моя аффирмация дня в LUNA" text="Уникальная фраза-настройка, созданная специально для меня на сегодня!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Аффирмации созданы в развлекательных и мотивационных целях.
           </p>

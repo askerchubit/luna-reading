@@ -4,6 +4,8 @@
 
 import Link from 'next/link';
 import { useState, useRef } from 'react';
+import ShareButtons from '@/components/ShareButtons';
+
 import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
@@ -379,6 +381,7 @@ export default function TestsPage() {
             </div>
           )}
 
+          <ShareButtons title="Мои вирусные тесты в LUNA" text="Узнала цвет своей ауры, тотемное животное и ангела-хранителя!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Тесты созданы в развлекательных целях. Результаты основаны на нумерологии и символизме.
           </p>

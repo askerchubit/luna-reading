@@ -4,6 +4,8 @@
 
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
+import ShareButtons from '@/components/ShareButtons';
+
 import { addToHistory, spendCredits, getCredits, getUserName, setUserName } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
@@ -654,6 +656,7 @@ export default function NatalPage() {
             </div>
           )}
 
+          <ShareButtons title="Моя натальная карта в LUNA" text="Упрощённый расчёт натальной карты — положение планет и их влияние на мою жизнь!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Сервис создан в развлекательных целях. Расчёт основан на упрощённых астрономических формулах и не заменяет профессиональную астрологическую консультацию.
           </p>

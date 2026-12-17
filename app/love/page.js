@@ -4,6 +4,8 @@
 
 import Link from 'next/link';
 import { useState, useRef } from 'react';
+import ShareButtons from '@/components/ShareButtons';
+
 import { addToHistory, spendCredits, getCredits } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
@@ -480,6 +482,7 @@ export default function LovePage() {
             </div>
           )}
 
+          <ShareButtons title="Когда я встречу любовь в LUNA" text="Ответила на 7 вопросов и узнала, когда судьба сведёт меня с моим человеком!" />
           <p className="disclaimer" style={{ marginTop: 40, textAlign: 'center' }}>
             Тест создан в развлекательных целях. Результаты основаны на нумерологии и не являются гарантией событий.
           </p>
