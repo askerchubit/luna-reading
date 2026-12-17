@@ -1,4 +1,4 @@
-// app/natal/page.js
+﻿// app/natal/page.js
 // Натальная карта — расчёт + трактовки + ИИ-разбор + shareable-карточка
 'use client';
 
@@ -604,7 +604,7 @@ export default function NatalPage() {
                   <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
                   <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хочешь узнать ещё больше?</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>
-                    Нейросеть-астролог составит персональный разбор твоей карты на 2000+ слов: как все планеты работают вместе, где твоя сила, где вызов, какой твой путь.
+                    Нейросеть-астролог составит персональный разбор твоей карты с подробным анализом: как все планеты работают вместе, где твоя сила, где вызов, какой твой путь.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
                     Получить персональный разбор ✦ (💎 1 кредит)

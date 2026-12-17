@@ -1,4 +1,4 @@
-// app/love/page.js
+﻿// app/love/page.js
 // Тест «Когда я встречу любовь» — квиз + нумерологический расчёт
 'use client';
 
@@ -430,7 +430,7 @@ export default function LovePage() {
                   <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
                   <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хочешь глубокий ИИ-разбор?</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>
-                    Нейросеть составит персональный разбор на 2000+ слов: как подготовиться к встрече, какие знаки судьбы ждать, что делать и чего избегать.
+                    Нейросеть составит персональный разбор с подробным анализом: как подготовиться к встрече, какие знаки судьбы ждать, что делать и чего избегать.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
                     Получить ИИ-разбор ✦ (💎 1 кредит)

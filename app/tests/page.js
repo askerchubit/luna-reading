@@ -1,4 +1,4 @@
-// app/tests/page.js
+﻿// app/tests/page.js
 // Вирусные тесты: подробные трактовки + ИИ-разбор + shareable-карточка
 'use client';
 
@@ -330,7 +330,7 @@ export default function TestsPage() {
                   <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
                   <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хочешь глубокий ИИ-разбор?</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>
-                    Нейросеть составит персональный разбор на 2000+ слов: как эта энергия влияет на твой характер, любовь, карьеру и жизненный путь.
+                    Нейросеть составит персональный разбор с подробным анализом: как эта энергия влияет на твой характер, любовь, карьеру и жизненный путь.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>
                     Получить ИИ-разбор ✦ (💎 1 кредит)

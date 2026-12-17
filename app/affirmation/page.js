@@ -1,4 +1,4 @@
-// app/affirmation/page.js
+﻿// app/affirmation/page.js
 // Персональная аффирмация дня — по дате рождения + текущей дате
 'use client';
 

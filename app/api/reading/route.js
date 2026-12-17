@@ -1,4 +1,4 @@
-// app/api/reading/route.js
+﻿// app/api/reading/route.js
 // API-роут для генерации разборов через TeamoRouter/DeepSeek
 import { NextResponse } from 'next/server';
 import { buildPrompt } from '@/lib/prompts';

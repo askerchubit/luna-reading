@@ -1,4 +1,4 @@
-// app/privacy/page.js
+﻿// app/privacy/page.js
 // Политика конфиденциальности
 'use client';
 

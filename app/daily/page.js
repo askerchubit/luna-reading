@@ -1,4 +1,4 @@
-// app/daily/page.js
+﻿// app/daily/page.js
 // Карта дня — детерминированный расклад + подробные трактовки + ИИ-персонализация + shareable-карточка
 'use client';
 
@@ -213,7 +213,7 @@ export default function DailyPage() {
               <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
               <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хочешь узнать, как карта влияет именно на тебя?</h3>
               <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>
-                Нейросеть составит персональный разбор карты дня на 2000+ слов с учётом твоего имени и ситуации.
+                Нейросеть составит персональный разбор карты дня с подробным анализом с учётом твоего имени и ситуации.
               </p>
               <div style={{ marginBottom: 20, maxWidth: 400, margin: '0 auto 20px' }}>
                 <input type="text" placeholder="Введи своё имя" value={userName} onChange={(e) => setUserName(e.target.value)} maxLength={40} style={{ width: '100%', padding: '12px 16px', borderRadius: 8, border: '1px solid var(--border)', background: 'rgba(0,0,0,0.3)', color: 'var(--text)', fontSize: 15, boxSizing: 'border-box' }} />

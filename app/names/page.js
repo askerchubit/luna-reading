@@ -1,4 +1,4 @@
-// app/names/page.js
+﻿// app/names/page.js
 // Совместимость по именам и датам рождения (Нумерология + ИИ-синтез + shareable-карточка)
 'use client';
 
@@ -300,7 +300,7 @@ export default function NamesPage() {
                 <div className="card" style={{ padding: '28px', textAlign: 'center', background: 'linear-gradient(135deg, rgba(212,175,55,0.1), rgba(139,92,246,0.1))', border: '1px solid rgba(212,175,55,0.3)', marginBottom: 32 }}>
                   <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
                   <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хотите глубокий анализ вашей пары?</h3>
-                  <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>Нейросеть составит персональный разбор вашей совместимости на 2000+ слов: психология, быт, финансы, дети, вызовы и прогноз на будущее.</p>
+                  <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>Нейросеть составит персональный разбор вашей совместимости с подробным анализом: психология, быт, финансы, дети, вызовы и прогноз на будущее.</p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить ИИ-разбор пары ✦ (💎 1 кредит)</button>
                   <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.</div>
                   {aiError && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{aiError}</p>}

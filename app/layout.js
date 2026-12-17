@@ -1,4 +1,4 @@
-// app/layout.js
+﻿// app/layout.js
 // Главный макет сайта с SEO, онбордингом, достижениями и формой отзыва
 
 import './globals.css';

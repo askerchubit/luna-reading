@@ -1,4 +1,4 @@
-// app/matrix/page.js
+﻿// app/matrix/page.js
 // Матрица судьбы — подробные трактовки + ИИ-разбор + shareable-карточка + автозаполнение имени
 'use client';
 
@@ -287,7 +287,7 @@ export default function MatrixPage() {
                   <div style={{ fontSize: 36, marginBottom: 12 }}>🔮</div>
                   <h3 style={{ fontSize: 22, marginBottom: 12 }}>Хочешь узнать, как они работают вместе?</h3>
                   <p style={{ color: 'var(--muted)', fontSize: 15, marginBottom: 20, maxWidth: 600, margin: '0 auto 20px' }}>
-                    Нейросеть составит персональный синтез твоей Матрицы на 2000+ слов: как все 4 аркана влияют на твою личность, отношения, карьеру и предназначение.
+                    Нейросеть составит персональный синтез твоей Матрицы с подробным анализом: как все 4 аркана влияют на твою личность, отношения, карьеру и предназначение.
                   </p>
                   <button className="btn" onClick={getAIReading} style={{ fontSize: 16, padding: '14px 32px' }}>Получить синтез Матрицы ✦ (💎 1 кредит)</button>
                   <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 12 }}>У тебя {getCredits()} кредитов. Генерация займёт 30-40 секунд.</div>

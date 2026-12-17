@@ -1,4 +1,4 @@
-// app/about/page.js
+﻿// app/about/page.js
 // Страница "О нас" — история проекта, миссия, команда
 'use client';
 
@@ -38,7 +38,7 @@ export default function AboutPage() {
             <ul style={{ fontSize: 16, lineHeight: 1.8, color: 'var(--text)', paddingLeft: 20, margin: 0 }}>
               <li style={{ marginBottom: 12 }}><strong>12 услуг</strong> — от классического Таро до вирусных тестов</li>
               <li style={{ marginBottom: 12 }}><strong>Бесплатные разборы</strong> — мгновенный расчёт в браузере без ИИ</li>
-              <li style={{ marginBottom: 12 }}><strong>ИИ-разборы на 2000+ слов</strong> — глубокий персональный анализ за 1 кредит</li>
+              <li style={{ marginBottom: 12 }}><strong>ИИ-разборы с подробным анализом</strong> — глубокий персональный анализ за 1 кредит</li>
               <li style={{ marginBottom: 12 }}><strong>Shareable-карточки</strong> — красивые картинки для соцсетей</li>
               <li style={{ marginBottom: 12 }}><strong>Приватность</strong> — все данные хранятся только в твоём браузере</li>
             </ul>
@@ -54,7 +54,7 @@ export default function AboutPage() {
             </p>
             <p style={{ fontSize: 16, lineHeight: 1.8, color: 'var(--text)', marginTop: 16, margin: 0 }}>
               <strong>ИИ-разборы</strong> используют нейросеть DeepSeek для генерации персонального текста 
-              на 2000+ слов. Нейросеть получает данные твоего расчёта и объясняет, как все элементы 
+              с подробным анализом. Нейросеть получает данные твоего расчёта и объясняет, как все элементы 
               работают именно у тебя. Генерация занимает 30-40 секунд.
             </p>
           </div>

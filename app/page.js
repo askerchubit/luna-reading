@@ -1,4 +1,4 @@
-// app/page.js
+﻿// app/page.js
 // Главная страница с 12 услугами + приветствие по имени
 'use client';
 
@@ -61,7 +61,7 @@ export default function Home() {
           </div>
 
           {/* Сетка услуг */}
-          <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', maxWidth: 900, margin: '0 auto' }} className="fade-in">
+          <div className="grid-services fade-in">
             {services.map((s) => (
               <Link href={s.link} key={s.title} style={{ textDecoration: 'none' }}>
                 <div className="card" style={{ textAlign: 'left', cursor: 'pointer', transition: 'transform 0.2s, border-color 0.2s', height: '100%', padding: '24px' }}
@@ -83,31 +83,30 @@ export default function Home() {
             Сервис создан в развлекательных целях. Полученная информация не является предсказанием, медицинской или психологической рекомендацией.
           </p>
         </div>
-               {/* ОТЗЫВЫ ПОЛЬЗОВАТЕЛЕЙ */}
-          <div style={{ marginTop: 60, maxWidth: 900, margin: '60px auto 0' }}>
-            <ReviewsList />
-          </div>          {/* Футер с ссылками */}
-          <div style={{ marginTop: 60, textAlign: 'center', paddingBottom: 40 }}>
-            <div style={{ display: 'flex', gap: 24, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 16 }}>
-              <Link href="/about" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
-                О проекте
-              </Link>
-              <Link href="/faq" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
-                Частые вопросы
-              </Link>
-              <Link href="/privacy" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
-                Политика конфиденциальности
-              </Link>
-            </div>
-            <div style={{ fontSize: 12, color: 'var(--muted)' }}>
-              © 2026 LUNA. Все права защищены.
-            </div>
-          </div>          {/* Ссылка на FAQ */}
-          <div style={{ textAlign: 'center', marginTop: 40 }}>
-            <Link href="/faq" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
-              ❓ Частые вопросы (FAQ)
+
+        {/* ОТЗЫВЫ ПОЛЬЗОВАТЕЛЕЙ */}
+        <div style={{ marginTop: 60, maxWidth: 900, margin: '60px auto 0' }}>
+          <ReviewsList />
+        </div>
+
+        {/* Футер с ссылками */}
+        <div style={{ marginTop: 60, textAlign: 'center', paddingBottom: 40 }}>
+          <div style={{ display: 'flex', gap: 24, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 16 }}>
+            <Link href="/about" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
+              О проекте
             </Link>
-          </div> </main>
+            <Link href="/faq" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
+              Частые вопросы
+            </Link>
+            <Link href="/privacy" style={{ color: 'var(--accent-2)', fontSize: 14, textDecoration: 'none' }}>
+              Политика конфиденциальности
+            </Link>
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+            © 2026 LUNA. Все права защищены.
+          </div>
+        </div>
+      </main>
     </>
   );
 }

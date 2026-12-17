@@ -1,4 +1,4 @@
-// app/account/page.js
+﻿// app/account/page.js
 // Личный кабинет: баланс, история, имитация покупки, достижения
 'use client';
 
