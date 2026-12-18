@@ -18,9 +18,8 @@ export async function POST(request) {
     }
 
     const apiKey = process.env.DEEPSEEK_API_KEY;
-    const model = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
-    const apiUrl = process.env.DEEPSEEK_API_URL || 'https://api.deepseek.com/v1/chat/completions';
-
+    const model = process.env.DEEPSEEK_MODEL || 'deepseek-flash-free';
+const apiUrl = process.env.DEEPSEEK_API_URL || 'https://api.teamoRouter.com/v1/chat/completions';
     if (!apiKey) {
       return NextResponse.json({ error: 'API-ключ не настроен' }, { status: 500 });
     }
