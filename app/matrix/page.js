@@ -8,6 +8,7 @@ import { addToHistory, spendCredits, getCredits, getUserName, setUserName , getS
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
 import ShareButtons from '@/components/ShareButtons';
+import { readReadingStream } from '@/lib/stream';
 
 // === ПОДРОБНЫЕ ТРАКТОВКИ 22 АРКАНОВ ===
 const ARCANA_DEEP = {
@@ -121,64 +122,54 @@ export default function MatrixPage() {
   }
 
   async function getAIReading() {
-    if (!result) return;
-    if (!spendCredits(1)) {     
-      setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.');
-      return;
-    }
-    setAILoading(true);
-    setAIError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'matrix',
-          data: {
-            name: result.name,
-            arcanaDay: `${result.day.num} — ${result.day.name}`,
-            arcanaMonth: `${result.month.num} — ${result.month.name}`,
-            arcanaYear: `${result.year.num} — ${result.year.name}`,
-            arcanaDestiny: `${result.destiny.num} — ${result.destiny.name}`,
-          },
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка запроса');
-      setAIReading(data.interpretation);      window.dispatchEvent(new CustomEvent('aiReadingComplete', { detail: { serviceType: 'Матрица судьбы' } }));
-      setAIWordCount(countWords(data.interpretation));
-      setAITruncated(isTextTruncated(data.interpretation));
-    } catch (err) {
-      setAIError('Не удалось получить разбор от ИИ: ' + err.message);
-    } finally {
-      setAILoading(false);
-    }
+  if (!result) return;
+  if (!spendCredits(1)) {
+    setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.');
+    return;
   }
-
+  setAILoading(true);
+  setAIError('');
+  try {
+    const text = await readReadingStream({
+      type: 'matrix',
+      data: {
+        name: result.name,
+        arcanaDay: `${result.day.num} — ${result.day.name}`,
+        arcanaMonth: `${result.month.num} — ${result.month.name}`,
+        arcanaYear: `${result.year.num} — ${result.year.name}`,
+        arcanaDestiny: `${result.destiny.num} — ${result.destiny.name}`,
+      },
+    });
+    setAIReading(text);
+    window.dispatchEvent(new CustomEvent('aiReadingComplete', { detail: { serviceType: 'Матрица судьбы' } }));
+    setAIWordCount(countWords(text));
+    setAITruncated(isTextTruncated(text));
+  } catch (err: any) {
+    setAIError('Не удалось получить разбор от ИИ: ' + err.message);
+  } finally {
+    setAILoading(false);
+  }
+}
   async function handleAIContinue() {
-    if (!aiTruncated || aiContinueCount >= 2) return;
-    setAILoading(true);
-    setAIError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'continue', data: { originalType: 'matrix', lastPart: aiReading.slice(-1000) } }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка');
-      const newText = aiReading + '\n\n' + data.interpretation;
-      setAIReading(newText);
-      setAIWordCount(countWords(newText));
-      setAITruncated(isTextTruncated(data.interpretation));
-      setAIContinueCount(prev => prev + 1);
-    } catch (err) {
-      setAIError('Не удалось продолжить: ' + err.message);
-    } finally {
-      setAILoading(false);
-    }
+  if (!aiTruncated || aiContinueCount >= 2) return;
+  setAILoading(true);
+  setAIError('');
+  try {
+    const newText = await readReadingStream({
+      type: 'continue',
+      data: { originalType: 'matrix', lastPart: aiReading.slice(-1000) },
+    });
+    const combined = aiReading + '\n' + newText;
+    setAIReading(combined);
+    setAIWordCount(countWords(combined));
+    setAITruncated(isTextTruncated(newText));
+    setAIContinueCount(prev => prev + 1);
+  } catch (err: any) {
+    setAIError('Не удалось продолжить: ' + err.message);
+  } finally {
+    setAILoading(false);
   }
-
+}
   async function handleDownload() {
     if (!result || !shareRef.current) return;
     setIsDownloading(true);

@@ -9,6 +9,7 @@ import { POSITIONS } from '@/lib/tarot';
 import { generateFallback } from '@/lib/fallback';
 import { countWords, isTextTruncated, formatWords } from '@/lib/length';
 import TarotCard from '@/components/TarotCard';
+import { readReadingStream } from '@/lib/stream';
 
 export default function TarotPage() {
   const [step, setStep] = useState('form');
@@ -41,66 +42,47 @@ export default function TarotPage() {
     }
   }
 
-  async function getInterpretation() {
-    setStep('loading');
-    setError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'tarot',
-          data: { name: name.trim(), question: question.trim(), cards },
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка запроса');
-      const text = data.interpretation;
-      setInterpretation(text);
-      setWordCount(countWords(text));
-      setIsTruncated(isTextTruncated(text));
-      setStep('result');
-    } catch (err) {
-      const fallback = generateFallback('tarot', { name, question, cards });
-      setInterpretation(fallback);
-      setWordCount(countWords(fallback));
-      setIsTruncated(false);
-      setError('Не удалось получить ответ от AI. Показан базовый разбор. ' + err.message);
-      setStep('result');
-    }
+ async function getInterpretation() {
+  setStep('loading');
+  setError('');
+  try {
+    const text = await readReadingStream({
+      type: 'tarot',
+      data: { name: name.trim(), question: question.trim(), cards },
+    });
+    setInterpretation(text);
+    setWordCount(countWords(text));
+    setIsTruncated(isTextTruncated(text));
+    setStep('result');
+  } catch (err: any) {
+    const fallback = generateFallback('tarot', { name, question, cards });
+    setInterpretation(fallback);
+    setWordCount(countWords(fallback));
+    setIsTruncated(false);
+    setError('Не удалось получить ответ от AI. Показан базовый разбор. ' + err.message);
+    setStep('result');
   }
-
+}
   async function handleContinue() {
-    if (!isTruncated || continueCount >= 2) return; // Максимум 2 продолжения
-    setIsLoadingMore(true);
-    setError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'continue',
-          data: {
-            originalType: 'tarot',
-            lastPart: interpretation.slice(-1000),
-          },
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка');
-      const newText = interpretation + '\n\n' + data.interpretation;
-      setInterpretation(newText);
-      setWordCount(countWords(newText));
-      setIsTruncated(isTextTruncated(data.interpretation));
-      setContinueCount((prev) => prev + 1); // Увеличиваем счетчик
-    } catch (err) {
-      setError('Не удалось продолжить разбор: ' + err.message);
-    } finally {
-      setIsLoadingMore(false);
-    }
+  if (!isTruncated || continueCount >= 2) return;
+  setIsLoadingMore(true);
+  setError('');
+  try {
+    const newText = await readReadingStream({
+      type: 'continue',
+      data: { originalType: 'tarot', lastPart: interpretation.slice(-1000) },
+    });
+    const combined = interpretation + '\n' + newText;
+    setInterpretation(combined);
+    setWordCount(countWords(combined));
+    setIsTruncated(isTextTruncated(newText));
+    setContinueCount((prev) => prev + 1);
+  } catch (err: any) {
+    setError('Не удалось продолжить разбор: ' + err.message);
+  } finally {
+    setIsLoadingMore(false);
   }
-
-  function reset() {
+}  function reset() {
     setStep('form');
     setCards([]);
     setRevealedCount(0);

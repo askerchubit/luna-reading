@@ -5,6 +5,7 @@ import ShareButtons from '@/components/ShareButtons';
 
 import Link from 'next/link';
 import { countWords, isTextTruncated, formatWords } from '@/lib/length';
+import { readReadingStream } from '@/lib/stream';
 
 const SIGNS = ['Овен', 'Телец', 'Близнецы', 'Рак', 'Лев', 'Дева', 'Весы', 'Скорпион', 'Стрелец', 'Козерог', 'Водолей', 'Рыбы'];
 
@@ -19,54 +20,44 @@ export default function HoroscopePage() {
   const [error, setError] = useState('');
   const [showPaywall, setShowPaywall] = useState(false);
 
-  async function getHoroscope(e) {
-    e.preventDefault();
-    if (!name.trim() || !sign) return;
-    setStep('loading');
-    setError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'horoscope', data: { name: name.trim(), sign } }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка');
-      setText(data.interpretation);
-      setWordCount(countWords(data.interpretation));
-      setIsTruncated(isTextTruncated(data.interpretation));
-      setStep('result');
-    } catch (err) {
-      setError(err.message);
-      setStep('form');
-    }
+  async function getHoroscope(e: React.FormEvent) {
+  e.preventDefault();
+  if (!name.trim() || !sign) return;
+  setStep('loading');
+  setError('');
+  try {
+    const text = await readReadingStream({
+      type: 'horoscope',
+      data: { name: name.trim(), sign },
+    });
+    setText(text);
+    setWordCount(countWords(text));
+    setIsTruncated(isTextTruncated(text));
+    setStep('result');
+  } catch (err: any) {
+    setError(err.message || 'Ошибка');
+    setStep('form');
   }
-
+}
   async function handleContinue() {
-    if (!isTruncated) return;
-    setIsLoadingMore(true);
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'continue',
-          data: { originalType: 'horoscope', lastPart: text.slice(-1000) },
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      const newText = text + '\n\n' + data.interpretation;
-      setText(newText);
-      setWordCount(countWords(newText));
-      setIsTruncated(isTextTruncated(data.interpretation));
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoadingMore(false);
-    }
+  if (!isTruncated) return;
+  setIsLoadingMore(true);
+  setError('');
+  try {
+    const newText = await readReadingStream({
+      type: 'continue',
+      data: { originalType: 'horoscope', lastPart: text.slice(-1000) },
+    });
+    const combined = text + '\n' + newText;
+    setText(combined);
+    setWordCount(countWords(combined));
+    setIsTruncated(isTextTruncated(newText));
+  } catch (err: any) {
+    setError(err.message || 'Не удалось продолжить');
+  } finally {
+    setIsLoadingMore(false);
   }
-
+}
   return (
     <>
       <div className="stars" />

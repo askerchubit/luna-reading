@@ -9,6 +9,7 @@ import ShareButtons from '@/components/ShareButtons';
 import { addToHistory, spendCredits, getCredits , getStarWord } from '@/lib/storage';
 import ShareCard from '@/components/ShareCard';
 import { downloadAsPng, getShareFilename } from '@/lib/share';
+import { readReadingStream } from '@/lib/stream';
 
 const MAJOR_ARCANA_DEEP = [
   { num: 0, name: 'Шут', meaning: 'День новых начинаний и спонтанности.', love: 'В любви сегодня возможны неожиданные повороты. Не бойся сделать первый шаг или согласиться на спонтанное свидание.', career: 'Отличный день для старта нового проекта или идеи. Не бойся рисковать — удача на стороне смелых.', shadow: 'Опасность легкомыслия и безответственности. Не принимай важных финансовых решений на эмоциях.', advice: 'Доверься интуиции и сделай то, что давно откладывал из страха.' },
@@ -86,52 +87,46 @@ export default function DailyPage() {
   }
 
   async function getAIReading() {
-    if (!card) return;
-    if (!userName.trim()) { setAIError('Пожалуйста, введи своё имя для персонализации.'); return; }
-    if (!spendCredits(1)) { setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.'); return; }
-    setAILoading(true);
-    setAIError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'daily', data: { name: userName.trim(), cardName: `${card.num} — ${card.name}`, reversed: card.reversed } }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка запроса');
-      setAIReading(data.interpretation);      window.dispatchEvent(new CustomEvent('aiReadingComplete', { detail: { serviceType: 'Карта дня' } }));
-      setAIWordCount(countWords(data.interpretation));
-      setAITruncated(isTextTruncated(data.interpretation));
-    } catch (err) {
-      setAIError('Не удалось получить разбор от ИИ: ' + err.message);
-    } finally {
-      setAILoading(false);
-    }
+  if (!card) return;
+  if (!userName.trim()) { setAIError('Пожалуйста, введи своё имя для персонализации.'); return; }
+  if (!spendCredits(1)) { setAIError('Недостаточно звёзд. Пополни баланс в личном кабинете.'); return; }
+  setAILoading(true);
+  setAIError('');
+  try {
+    const text = await readReadingStream({
+      type: 'daily',
+      data: { name: userName.trim(), cardName: `${card.num} — ${card.name}`, reversed: card.reversed },
+    });
+    setAIReading(text);
+    window.dispatchEvent(new CustomEvent('aiReadingComplete', { detail: { serviceType: 'Карта дня' } }));
+    setAIWordCount(countWords(text));
+    setAITruncated(isTextTruncated(text));
+  } catch (err: any) {
+    setAIError('Не удалось получить разбор от ИИ: ' + err.message);
+  } finally {
+    setAILoading(false);
   }
-
-  async function handleAIContinue() {
-    if (!aiTruncated || aiContinueCount >= 2) return;
-    setAILoading(true);
-    setAIError('');
-    try {
-      const res = await fetch('/api/reading', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'continue', data: { originalType: 'daily', lastPart: aiReading.slice(-1000) } }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Ошибка');
-      const newText = aiReading + '\n\n' + data.interpretation;
-      setAIReading(newText);
-      setAIWordCount(countWords(newText));
-      setAITruncated(isTextTruncated(data.interpretation));
-      setAIContinueCount(prev => prev + 1);
-    } catch (err) {
-      setAIError('Не удалось продолжить: ' + err.message);
-    } finally {
-      setAILoading(false);
-    }
+}
+ async function handleAIContinue() {
+  if (!aiTruncated || aiContinueCount >= 2) return;
+  setAILoading(true);
+  setAIError('');
+  try {
+    const newText = await readReadingStream({
+      type: 'continue',
+      data: { originalType: 'daily', lastPart: aiReading.slice(-1000) },
+    });
+    const combined = aiReading + '\n' + newText;
+    setAIReading(combined);
+    setAIWordCount(countWords(combined));
+    setAITruncated(isTextTruncated(newText));
+    setAIContinueCount(prev => prev + 1);
+  } catch (err: any) {
+    setAIError('Не удалось продолжить: ' + err.message);
+  } finally {
+    setAILoading(false);
   }
+}
 
   // === Функция скачивания карточки ===
   async function handleDownload() {
