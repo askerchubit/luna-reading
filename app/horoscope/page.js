@@ -1,8 +1,5 @@
 ﻿'use client';
-
 import { useState } from 'react';
-import ShareButtons from '@/components/ShareButtons';
-
 import Link from 'next/link';
 import { countWords, isTextTruncated, formatWords } from '@/lib/length';
 import { readReadingStream } from '@/lib/stream';
@@ -20,44 +17,46 @@ export default function HoroscopePage() {
   const [error, setError] = useState('');
   const [showPaywall, setShowPaywall] = useState(false);
 
-  async function getHoroscope(e: React.FormEvent) {
-  e.preventDefault();
-  if (!name.trim() || !sign) return;
-  setStep('loading');
-  setError('');
-  try {
-    const text = await readReadingStream({
-      type: 'horoscope',
-      data: { name: name.trim(), sign },
-    });
-    setText(text);
-    setWordCount(countWords(text));
-    setIsTruncated(isTextTruncated(text));
-    setStep('result');
-  } catch (err: any) {
-    setError(err.message || 'Ошибка');
-    setStep('form');
+  async function getHoroscope(e) {
+    e.preventDefault();
+    if (!name.trim() || !sign) return;
+    setStep('loading');
+    setError('');
+    try {
+      const result = await readReadingStream({
+        type: 'horoscope',
+        data: { name: name.trim(), sign },
+      });
+      setText(result);
+      setWordCount(countWords(result));
+      setIsTruncated(isTextTruncated(result));
+      setStep('result');
+    } catch (err) {
+      setError(err.message || 'Ошибка');
+      setStep('form');
+    }
   }
-}
+
   async function handleContinue() {
-  if (!isTruncated) return;
-  setIsLoadingMore(true);
-  setError('');
-  try {
-    const newText = await readReadingStream({
-      type: 'continue',
-      data: { originalType: 'horoscope', lastPart: text.slice(-1000) },
-    });
-    const combined = text + '\n' + newText;
-    setText(combined);
-    setWordCount(countWords(combined));
-    setIsTruncated(isTextTruncated(newText));
-  } catch (err: any) {
-    setError(err.message || 'Не удалось продолжить');
-  } finally {
-    setIsLoadingMore(false);
+    if (!isTruncated) return;
+    setIsLoadingMore(true);
+    setError('');
+    try {
+      const newText = await readReadingStream({
+        type: 'continue',
+        data: { originalType: 'horoscope', lastPart: text.slice(-1000) },
+      });
+      const combined = text + '\n' + newText;
+      setText(combined);
+      setWordCount(countWords(combined));
+      setIsTruncated(isTextTruncated(newText));
+    } catch (err) {
+      setError(err.message || 'Не удалось продолжить');
+    } finally {
+      setIsLoadingMore(false);
+    }
   }
-}
+
   return (
     <>
       <div className="stars" />
@@ -68,7 +67,6 @@ export default function HoroscopePage() {
           <div className="fade-in" style={{ marginTop: 40 }}>
             <h1 style={{ fontSize: 30, marginBottom: 10, textAlign: 'center' }}>Гороскоп на сегодня</h1>
             <p style={{ color: 'var(--muted)', textAlign: 'center', marginBottom: 32, fontSize: 15 }}>Узнай, что звезды приготовили для тебя.</p>
-
             <form onSubmit={getHoroscope} className="card">
               <div style={{ marginBottom: 22 }}>
                 <label>Как тебя зовут?</label>
@@ -105,13 +103,11 @@ export default function HoroscopePage() {
               <div className="result-text">
                 {showPaywall ? text : text.slice(0, 800) + (text.length > 800 ? '…' : '')}
               </div>
-
               {!showPaywall && text.length > 800 && (
                 <div className="result-actions">
                   <button className="btn" onClick={() => setShowPaywall(true)}>Разблокировать полный прогноз ✦</button>
                 </div>
               )}
-
               {showPaywall && isTruncated && (
                 <div className="result-actions">
                   <button className="btn" onClick={handleContinue} disabled={isLoadingMore}>

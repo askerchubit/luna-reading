@@ -1,8 +1,5 @@
-﻿'use client';
-
+'use client';
 import { useState } from 'react';
-import ShareButtons from '@/components/ShareButtons';
-
 import Link from 'next/link';
 import { drawCards } from '@/lib/reading';
 import { POSITIONS } from '@/lib/tarot';
@@ -23,7 +20,7 @@ export default function TarotPage() {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState('');
   const [showPaywall, setShowPaywall] = useState(false);
-  const [continueCount, setContinueCount] = useState(0); // Новый счетчик
+  const [continueCount, setContinueCount] = useState(0);
 
   function startReading(e) {
     e.preventDefault();
@@ -42,47 +39,50 @@ export default function TarotPage() {
     }
   }
 
- async function getInterpretation() {
-  setStep('loading');
-  setError('');
-  try {
-    const text = await readReadingStream({
-      type: 'tarot',
-      data: { name: name.trim(), question: question.trim(), cards },
-    });
-    setInterpretation(text);
-    setWordCount(countWords(text));
-    setIsTruncated(isTextTruncated(text));
-    setStep('result');
-  } catch (err: any) {
-    const fallback = generateFallback('tarot', { name, question, cards });
-    setInterpretation(fallback);
-    setWordCount(countWords(fallback));
-    setIsTruncated(false);
-    setError('Не удалось получить ответ от AI. Показан базовый разбор. ' + err.message);
-    setStep('result');
+  async function getInterpretation() {
+    setStep('loading');
+    setError('');
+    try {
+      const text = await readReadingStream({
+        type: 'tarot',
+        data: { name: name.trim(), question: question.trim(), cards },
+      });
+      setInterpretation(text);
+      setWordCount(countWords(text));
+      setIsTruncated(isTextTruncated(text));
+      setStep('result');
+    } catch (err) {
+      const fallback = generateFallback('tarot', { name, question, cards });
+      setInterpretation(fallback);
+      setWordCount(countWords(fallback));
+      setIsTruncated(false);
+      setError('Не удалось получить ответ от AI. Показан базовый разбор. ' + err.message);
+      setStep('result');
+    }
   }
-}
+
   async function handleContinue() {
-  if (!isTruncated || continueCount >= 2) return;
-  setIsLoadingMore(true);
-  setError('');
-  try {
-    const newText = await readReadingStream({
-      type: 'continue',
-      data: { originalType: 'tarot', lastPart: interpretation.slice(-1000) },
-    });
-    const combined = interpretation + '\n' + newText;
-    setInterpretation(combined);
-    setWordCount(countWords(combined));
-    setIsTruncated(isTextTruncated(newText));
-    setContinueCount((prev) => prev + 1);
-  } catch (err: any) {
-    setError('Не удалось продолжить разбор: ' + err.message);
-  } finally {
-    setIsLoadingMore(false);
+    if (!isTruncated || continueCount >= 2) return;
+    setIsLoadingMore(true);
+    setError('');
+    try {
+      const newText = await readReadingStream({
+        type: 'continue',
+        data: { originalType: 'tarot', lastPart: interpretation.slice(-1000) },
+      });
+      const combined = interpretation + '\n' + newText;
+      setInterpretation(combined);
+      setWordCount(countWords(combined));
+      setIsTruncated(isTextTruncated(newText));
+      setContinueCount((prev) => prev + 1);
+    } catch (err) {
+      setError('Не удалось продолжить разбор: ' + err.message);
+    } finally {
+      setIsLoadingMore(false);
+    }
   }
-}  function reset() {
+
+  function reset() {
     setStep('form');
     setCards([]);
     setRevealedCount(0);
@@ -91,16 +91,14 @@ export default function TarotPage() {
     setIsTruncated(false);
     setError('');
     setShowPaywall(false);
-    setContinueCount(0); // Сбрасываем счетчик при новом раскладе
+    setContinueCount(0);
   }
 
   return (
     <>
       <div className="stars" />
       <main className="container">
-        <Link href="/" style={{ color: 'var(--muted)', fontSize: 13, letterSpacing: '2px' }}>
-          ← На главную
-        </Link>
+        <Link href="/" style={{ color: 'var(--muted)', fontSize: 13, letterSpacing: '2px' }}>← На главную</Link>
 
         {step === 'form' && (
           <div className="fade-in" style={{ marginTop: 40 }}>
@@ -108,7 +106,6 @@ export default function TarotPage() {
             <p style={{ color: 'var(--muted)', textAlign: 'center', marginBottom: 32, fontSize: 15 }}>
               Ответь на два вопроса — и колода услышит тебя.
             </p>
-
             <form onSubmit={startReading} className="card">
               <div style={{ marginBottom: 22 }}>
                 <label htmlFor="name">Как тебя зовут?</label>
@@ -168,7 +165,6 @@ export default function TarotPage() {
         {step === 'result' && (
           <div className="fade-in" style={{ marginTop: 40 }}>
             <h1 style={{ fontSize: 26, marginBottom: 8, textAlign: 'center' }}>Твой расклад, {name}</h1>
-
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, margin: '24px 0 28px' }}>
               {cards.map((card, i) => (
                 <div key={i}>
@@ -177,7 +173,6 @@ export default function TarotPage() {
                 </div>
               ))}
             </div>
-
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 8 }}>
                 <div style={{ fontSize: 12, letterSpacing: '2px', color: 'var(--accent-2)', textTransform: 'uppercase' }}>
@@ -185,11 +180,9 @@ export default function TarotPage() {
                 </div>
                 <span className="wordcount">📖 {formatWords(wordCount)}</span>
               </div>
-
               <div className="result-text">
                 {showPaywall ? interpretation : interpretation.slice(0, 800) + (interpretation.length > 800 ? '…' : '')}
               </div>
-
               {!showPaywall && interpretation.length > 800 && (
                 <div className="result-actions">
                   <button className="btn" onClick={() => setShowPaywall(true)}>
@@ -197,8 +190,6 @@ export default function TarotPage() {
                   </button>
                 </div>
               )}
-
-              {/* Кнопка видна только если текст оборван и нажатий меньше 2 */}
               {showPaywall && isTruncated && continueCount < 2 && (
                 <div className="result-actions">
                   <button className="btn btn-outline" onClick={handleContinue} disabled={isLoadingMore}>
@@ -206,10 +197,8 @@ export default function TarotPage() {
                   </button>
                 </div>
               )}
-
               {error && <p style={{ color: 'var(--danger)', marginTop: 12, fontSize: 13 }}>{error}</p>}
             </div>
-
             <div style={{ textAlign: 'center', marginTop: 28 }}>
               <button className="btn btn-ghost" onClick={reset}>Сделать новый расклад</button>
             </div>

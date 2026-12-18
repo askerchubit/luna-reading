@@ -1,16 +1,11 @@
-// app/api/reading/route.ts
 import { NextResponse } from 'next/server';
 import { buildPrompt } from '@/lib/prompts';
 
 export const maxDuration = 60;
 
-const ALLOWED_TYPES = [
-  'tarot', 'horoscope', 'compatibility', 'personality',
-  'matrix', 'natal', 'names', 'daily', 'tests',
-  'love', 'lunar', 'affirmation', 'continue'
-];
+const ALLOWED_TYPES = ['tarot', 'horoscope', 'compatibility', 'personality', 'matrix', 'natal', 'names', 'daily', 'tests', 'love', 'lunar', 'affirmation', 'continue'];
 
-export async function POST(request: Request) {
+export async function POST(request) {
   try {
     const body = await request.json();
     const { type, data } = body;
@@ -18,7 +13,6 @@ export async function POST(request: Request) {
     if (!ALLOWED_TYPES.includes(type)) {
       return NextResponse.json({ error: 'Неизвестный тип запроса' }, { status: 400 });
     }
-
     if (!data) {
       return NextResponse.json({ error: 'Отсутствуют данные' }, { status: 400 });
     }
